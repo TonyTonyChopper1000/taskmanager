@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/*
+ * The stock palette is removed on purpose. Only the approved cool palette
+ * exists, so a class such as `bg-orange-500` produces nothing.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-mist: #f6f8fc;
+  --color-ink: #162033;
+  --color-slate: #475569;
+  --color-line: #dbe2ee;
+  --color-edge: #7b89a1; /* control outlines, 3:1 on white */
+
+  --color-konu: #5b3cc4;
+  --color-konu-soft: #f3f0ff;
+  --color-draperu: #1d4ed8;
+  --color-draperu-soft: #eff6ff;
+  --color-landplan: #0f766e;
+  --color-landplan-soft: #ecfdf5;
+  --color-rose: #be123c;
+  --color-rose-soft: #fff1f2;
+
+  --color-column-todo: #edf1f7;
+  --color-column-doing: #e9f0fb;
+  --color-column-done: #e8f4f1;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 10px;
+  --radius-panel: 14px;
+  --radius-card: 20px;
+
+  --shadow-card: 0 1px 2px rgb(22 32 51 / 0.06);
+  --shadow-lift: 0 10px 28px -8px rgb(22 32 51 / 0.24);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-sheet-in: sheet-in 220ms var(--ease-out);
+  --animate-fade-in: fade-in 160ms var(--ease-out);
+  @keyframes sheet-in {
+    from {
+      transform: translateX(32px);
+      opacity: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    accent-color: var(--color-ink);
+    scrollbar-color: #a9b5c8 transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #d9dffb;
+    color: var(--color-ink);
+  }
+  button,
+  select,
+  summary,
+  a {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  select:not(:disabled),
+  [role="menuitem"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-draperu);
+    outline-offset: 2px;
+  }
+  ::placeholder {
+    color: var(--color-slate);
+    opacity: 1;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-control px-4 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 max-md:min-h-11;
+  }
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-[#2a3850] active:bg-[#0c1423];
+  }
+  .btn-quiet {
+    @apply border border-line bg-white text-ink hover:border-edge hover:bg-mist active:bg-column-todo;
+  }
+  .btn-icon {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-control text-slate transition-colors duration-150 hover:bg-column-todo hover:text-ink disabled:opacity-50 max-md:size-11;
+  }
+  .field {
+    @apply w-full rounded-control border border-edge bg-white px-3 py-2 text-[0.9375rem] text-ink transition-colors duration-150 hover:border-slate focus-visible:outline-offset-0 max-md:min-h-11 max-md:text-base;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.625rem center;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-rose;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .menu {
+    @apply z-50 min-w-52 rounded-panel border border-line bg-white p-1.5 text-[0.9375rem] shadow-lift;
+  }
+  .menu-item {
+    @apply flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 outline-none select-none data-disabled:text-slate data-disabled:opacity-60 data-highlighted:bg-column-todo;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-sheet-in: none;
+    --animate-fade-in: none;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}
