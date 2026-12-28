@@ -34,6 +34,8 @@ npm run dev
    ```
 
    `db:push` applies the migrations and the structure-only seed. It is safe to repeat: tasks and edited links are kept.
+
+   If the Supabase project is shared with another app, `db:push` stops because it finds that app's migrations in the history. Apply new files from `supabase/migrations` through the SQL editor or the Supabase connector instead, and don't "repair" the other app's entries. Migrations here must only name this app's own tables and functions.
 2. In Supabase, open **Realtime → Settings** and keep **Allow public access** on. Live updates send only "board X changed". If it is off, boards still refresh when you return to the tab and once a minute.
 3. Import the repository in Vercel and add the variables from [`.env.example`](.env.example).
 4. Turn on access protection, as described above.
