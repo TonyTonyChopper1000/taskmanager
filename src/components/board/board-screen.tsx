@@ -180,7 +180,7 @@ export function BoardScreen({ initial }: { initial: BoardData }) {
   return (
     <>
       <TopBar />
-      <main id="main" className="mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-[1360px] flex-col px-4 pt-4 pb-28 md:px-8 md:pt-5 md:pb-8">
+      <main id="main" className="mx-auto flex min-h-[calc(100dvh-3.5rem-1px)] max-w-[1360px] flex-col px-4 pt-4 pb-28 md:h-[calc(100dvh-3.5rem-1px)] md:min-h-[36rem] md:px-8 md:pt-5 md:pb-8">
         <nav aria-label="Breadcrumb">
           <ol className="-ml-1 flex flex-wrap items-center gap-0.5 text-[0.9375rem] text-slate">
             <li>
@@ -337,7 +337,7 @@ export function BoardScreen({ initial }: { initial: BoardData }) {
             },
           }}
         >
-          <div className="grid flex-1 items-stretch gap-3 md:grid-cols-3 lg:gap-4">
+          <div className="grid flex-1 items-stretch gap-3 md:min-h-0 md:grid-cols-3 md:grid-rows-[minmax(0,1fr)] lg:gap-4">
             {STATUSES.map((s) => (
               <Column
                 key={s}
