@@ -239,14 +239,32 @@ alter table public.checklist_items enable row level security;
 alter table public.comments enable row level security;
 alter table public.task_status_events enable row level security;
 
-revoke all on all tables in schema public from anon, authenticated, service_role;
-revoke all on all sequences in schema public from anon, authenticated, service_role;
-revoke all on all functions in schema public from public, anon, authenticated, service_role;
+-- Named one by one, because the database may be shared with other apps whose
+-- tables and functions also live in `public`. Never use "all ... in schema" here.
+revoke all on
+  public.workspaces, public.people, public.modules, public.boards, public.tasks,
+  public.checklist_items, public.comments, public.task_status_events
+from anon, authenticated, service_role;
+revoke all on sequence public.task_status_events_seq_seq from anon, authenticated, service_role;
+revoke all on function
+  public.reject_change(), public.protect_board(), public.tasks_before_write(), public.record_task_event(),
+  public.signal_board(uuid), public.signal_from_tasks(), public.signal_from_child(), public.signal_from_boards(),
+  public.move_task(uuid, text, uuid),
+  public.create_task(uuid, uuid, text, text, uuid),
+  public.set_task_archived(uuid, boolean),
+  public.board_counts(),
+  public.board_tasks(uuid),
+  public.search_tasks(text),
+  public.report_data(uuid[], date, date)
+from public, anon, authenticated, service_role;
 
 -- The server's key gets only what the app does. It cannot delete tasks, add
 -- boards or modules, or write history.
 grant usage on schema public to service_role;
-grant select on all tables in schema public to service_role;
+grant select on
+  public.workspaces, public.people, public.modules, public.boards, public.tasks,
+  public.checklist_items, public.comments, public.task_status_events
+to service_role;
 grant insert on public.people, public.comments, public.checklist_items, public.tasks to service_role;
 grant update (title, description, status, priority, work_type, outcome, assignee_id, due_date, position, archived_at)
   on public.tasks to service_role;
